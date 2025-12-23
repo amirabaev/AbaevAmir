@@ -1,0 +1,1259 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduPlatform - Образовательная платформа</title>
+    <link rel="stylesheet" href="./css/style.css">
+    <link rel="stylesheet" href="./css/mobile.css" media="(max-width: 1199px)">
+    <link rel="stylesheet" href="./css/desktop.css" media="(min-width: 1200px)">
+    <style>
+        /* Стили для раздела контактов */
+.contacts-section {
+    padding: 80px 0;
+    background-color: #F7F9FC;
+}
+
+.contacts-header {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.contacts-header h2 {
+    color: #2E3A59;
+    margin-bottom: 15px;
+}
+
+.contacts-header p {
+    color: #666;
+    font-size: 1.1rem;
+}
+
+.contacts-grid {
+    display: grid;
+    grid-template-columns: repeat(1, 1fr);
+    gap: 30px;
+    margin-bottom: 50px;
+}
+
+@media (min-width: 768px) {
+    .contacts-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (min-width: 1200px) {
+    .contacts-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+.contact-card {
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    transition: transform 0.3s ease;
+}
+
+.contact-card:hover {
+    transform: translateY(-5px);
+}
+
+.contact-icon {
+    font-size: 2.5rem;
+    margin-bottom: 15px;
+}
+
+.contact-card h3 {
+    color: #2E3A59;
+    margin-bottom: 10px;
+}
+
+.contact-card p {
+    color: #666;
+    margin-bottom: 15px;
+    line-height: 1.5;
+}
+
+.contact-link {
+    display: inline-block;
+    color: #4A6FA5;
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+.contact-link:hover {
+    color: #2E3A59;
+    text-decoration: underline;
+}
+
+.contact-form {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+}
+
+@media (min-width: 768px) {
+    .form-row {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+.map-section {
+    padding: 60px 0;
+    background: white;
+}
+
+.map-placeholder {
+    margin-top: 20px;
+}
+        /* Стили для контейнера изображения новости */
+.news-image-container {
+    position: relative;
+    width: 100%;
+    height: 200px;
+    overflow: hidden;
+    border-radius: 8px;
+}
+
+/* Стили для самого изображения */
+.news-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+    transform-origin: center center;
+    will-change: transform; /* Оптимизация для анимации */
+}
+
+/* Анимация при наведении */
+.news-card:hover .news-image {
+    transform: scale(1.1);
+}
+
+/* Эффект затемнения при наведении */
+.news-image-container::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.1);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    border-radius: 8px;
+}
+
+.news-card:hover .news-image-container::after {
+    opacity: 1;
+}
+        .hero-section {
+            background: linear-gradient(135deg, #4A6FA5 0%, #2E3A59 100%);
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0,0 L100,0 L100,100 Z" fill="rgba(255,255,255,0.05)"/></svg>');
+            background-size: cover;
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .hero-title {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            animation: fadeInUp 1s ease;
+        }
+        
+        .hero-subtitle {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            opacity: 0.9;
+            animation: fadeInUp 1s ease 0.2s both;
+        }
+        
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: fadeInUp 1s ease 0.4s both;
+        }
+        
+        /* Особенности платформы */
+        .features-section {
+            padding: 80px 0;
+            background-color: #F7F9FC;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            color: #2E3A59;
+        }
+        
+        .features-grid {
+            display: grid;
+            gap: 30px;
+            grid-template-columns: 1fr;
+        }
+        
+        @media (min-width: 768px) {
+            .features-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (min-width: 1200px) {
+            .features-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+        
+        .feature-card {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .feature-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #4A6FA5 0%, #2E3A59 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            color: white;
+            font-size: 1.5rem;
+        }
+        
+        .feature-title {
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            color: #2E3A59;
+        }
+        
+        /* Новости */
+        .news-section {
+            padding: 80px 0;
+        }
+        
+        .news-grid {
+            display: grid;
+            gap: 30px;
+            grid-template-columns: 1fr;
+        }
+        
+        @media (min-width: 768px) {
+            .news-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        .news-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease;
+        }
+        
+        .news-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .news-image-container {
+            position: relative;
+            width: 100%;
+            height: 200px;
+            overflow: hidden;
+        }
+        
+        .news-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .news-card:hover .news-image {
+            transform: scale(1.05);
+        }
+        
+        .news-content {
+            padding: 20px;
+        }
+        
+        .news-meta {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            font-size: 0.9em;
+            color: #666;
+        }
+        
+        .news-category {
+            background-color: #4A6FA5;
+            color: white;
+            padding: 3px 10px;
+            border-radius: 15px;
+            font-size: 0.8em;
+        }
+        
+        .news-title {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            color: #2E3A59;
+        }
+        
+        /* Счетчик посетителей */
+        .counter-section {
+            background: linear-gradient(135deg, #2E3A59 0%, #1A6A3F 100%);
+            color: white;
+            padding: 60px 0;
+            text-align: center;
+        }
+        
+        .counter-container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .counter-title {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+        }
+        
+        .counter-value {
+            font-size: 3rem;
+            font-weight: bold;
+            margin-bottom: 20px;
+            display: inline-block;
+            padding: 10px 30px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .counter-description {
+            opacity: 0.9;
+            max-width: 400px;
+            margin: 0 auto;
+        }
+        
+        /* Призыв к действию */
+        .cta-section {
+            padding: 80px 0;
+            background-color: #F7F9FC;
+            text-align: center;
+        }
+        
+        .cta-content {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .cta-title {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            color: #2E3A59;
+        }
+        
+        .cta-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 30px;
+        }
+        
+        /* Анимации */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+            100% {
+                transform: scale(1);
+            }
+        }
+        
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+        
+        /* Статистика */
+        .stats-section {
+            padding: 60px 0;
+        }
+        
+        .stats-grid {
+            display: grid;
+            gap: 20px;
+            grid-template-columns: repeat(2, 1fr);
+        }
+        
+        @media (min-width: 768px) {
+            .stats-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+        
+        .stat-card {
+            text-align: center;
+            padding: 20px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+        
+        .stat-value {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #4A6FA5;
+            margin-bottom: 10px;
+        }
+        
+        .stat-label {
+            color: #666;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Шапка сайта -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <a href="index.html" class="logo">
+                    <img src="logo/logo.png" alt="EduPlatform" class="logo-img">
+                    <span class="logo-text">EduPlatform</span>
+                </a>
+                
+                <!-- Вертикальное меню для мобильных -->
+                <nav class="nav mobile-nav">
+                    <button class="menu-toggle" id="menuToggle">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </button>
+                    <ul class="nav-list" id="navList">
+                        <li><a href="#features">Возможности</a></li>
+                        <li><a href="#news">Новости</a></li>
+                        <li><a href="#stats">Статистика</a></li>
+                        <li><a href="login.html">Войти</a></li>
+                        <li><a href="register.html" class="btn btn-small">Регистрация</a></li>
+                    </ul>
+                </nav>
+                
+                <!-- Горизонтальное меню для десктопов -->
+                <nav class="nav desktop-nav">
+                    <ul class="nav-list">
+                        <li><a href="#features">Возможности</a></li>
+                        <li><a href="#news">Новости</a></li>
+                        <li><a href="#stats">Статистика</a></li>
+                        <li><a href="login.html">Войти</a></li>
+                        <li><a href="register.html" class="btn btn-small">Регистрация</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+    <main class="main">
+        <section class="hero-section">
+            <div class="container">
+                <div class="hero-content">
+                    <h1 class="hero-title">Добро пожаловать на EduPlatform</h1>
+                    <p class="hero-subtitle">
+                        Инновационная образовательная платформа для студентов и преподавателей. 
+                        Обучение, сотрудничество и развитие в одном месте.
+                    </p>
+                    <div class="hero-buttons">
+                        <a href="register.html" class="btn">Начать обучение</a>
+                        <a href="#features" class="btn btn-secondary">Узнать больше</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Особенности платформы -->
+        <section id="features" class="features-section">
+            <div class="container">
+                <h2 class="section-title">Наши возможности</h2>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            📚
+                        </div>
+                        <h3 class="feature-title">Интерактивные курсы</h3>
+                        <p>Доступ к сотням курсов по различным направлениям с интерактивными заданиями.</p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            👥
+                        </div>
+                        <h3 class="feature-title">Совместное обучение</h3>
+                        <p>Работайте в группах, общайтесь с преподавателями и другими студентами.</p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            📊
+                        </div>
+                        <h3 class="feature-title">Отслеживание прогресса</h3>
+                        <p>Детальная статистика вашего обучения и рекомендации для улучшения.</p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            🎓
+                        </div>
+                        <h3 class="feature-title">Сертификация</h3>
+                        <p>Получайте сертификаты об окончании курсов, подтверждающие ваши знания.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Раздел Контакты -->
+<section id="contact" class="contacts-section">
+    <div class="container">
+        <div class="contacts-header">
+            <h2>📞 Контакты</h2>
+            <p>Свяжитесь с нами для получения дополнительной информации</p>
+        </div>
+        
+        <div class="contacts-grid">
+            <div class="contact-card">
+                <div class="contact-icon">📧</div>
+                <h3>Email</h3>
+                <p>g4_dipschool@mail.ru</p>
+                <a href="mailto:support@eduplatform.ru" class="contact-link">Написать письмо</a>
+            </div>
+            
+            <div class="contact-card">
+                <div class="contact-icon">📱</div>
+                <h3>Телефон</h3>
+                <p>+7(8662)77-37-06</p>
+                <a href="tel:+7XXXXXXXXXX" class="contact-link">Позвонить</a>
+            </div>
+            
+            <div class="contact-card">
+                <div class="contact-icon">🏢</div>
+                <h3>Адрес</h3>
+                <p>г. Нальчик, ул. Ленина, д. 69</p>
+                <a href="#map" class="contact-link">Посмотреть на карте</a>
+            </div>
+            
+            <div class="contact-card">
+                <div class="contact-icon">🕒</div>
+                <h3>Время работы</h3>
+                <p>Пн-Пт: 9:00 - 18:00</p>
+                <p>Сб-Вс: 10:00 - 16:00</p>
+            </div>
+        </div>
+        
+        
+</section>
+
+
+
+        <!-- Новости -->
+        <section id="news" class="news-section">
+            <div class="container">
+                <h2 class="section-title">Последние новости</h2>
+                <div class="news-grid" id="newsGrid">
+                    <!-- Новости будут загружены через JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Статистика -->
+        <section id="stats" class="stats-section">
+            <div class="container">
+                <h2 class="section-title">Платформа в цифрах</h2>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-value" data-count="1000">120</div>
+                        <div class="stat-label">Активных студентов</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" data-count="150">32</div>
+                        <div class="stat-label">Преподавателей</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" data-count="50">4</div>
+                        <div class="stat-label">Курсов</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" data-count="98">99,9%</div>
+                        <div class="stat-label">% удовлетворенности</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Счетчик посетителей -->
+        <section class="counter-section">
+            <div class="container">
+                <div class="counter-container">
+                    <h3 class="counter-title">Присоединяйтесь к нашему сообществу</h3>
+                    <div class="counter-value" id="visitorCounter">0</div>
+                    <p class="counter-description">
+                        Более тысячи пользователей уже выбрали EduPlatform для своего образования. 
+                        Присоединяйтесь и вы!
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Призыв к действию -->
+        <section class="cta-section">
+            <div class="container">
+                <div class="cta-content">
+                    <h2 class="cta-title">Готовы начать обучение?</h2>
+                    <p>
+                        Зарегистрируйтесь сейчас и получите доступ ко всем возможностям платформы. 
+                        Первая неделя обучения — бесплатно!
+                    </p>
+                    <div class="cta-buttons">
+                        <a href="register.html" class="btn btn-large pulse">Начать бесплатно</a>
+                        <a href="login.html" class="btn btn-large btn-secondary">Войти в аккаунт</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Подвал сайта -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <img src="logo/logo.png" alt="EduPlatform" class="logo-img">
+                    <span class="logo-text">EduPlatform</span>
+                </div>
+                <div class="footer-info">
+                    <p>© 2025 Образовательная платформа. Все права защищены.</p>
+                    <p>Контактный email: g4_dipschool@mail.ru</p>
+                    <p>Телефон: +7(8662)77-37-06</p>
+                </div>
+                <div class="footer-links">
+                    <a href="#privacy">Политика конфиденциальности</a>
+                    <a href="#terms">Пользовательское соглашение</a>
+                    <a href="#contact">Контакты</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+   <script>
+    
+    const newsData = [
+        {
+            id: 1,
+            date: "2025-10-15",
+            category: "Новинки",
+            title: "Запуск нового курса по веб-разработке",
+            image: "assets/razrabotka.png",
+            hoverImage: "assets/razrabotka.jpg"
+        },
+        {
+            id: 2,
+            date: "2025-11-10",
+            category: "Обновления",
+            title: "Добавлены новые интерактивные задания",
+            image: "assets/dopzadania.jpg",
+            hoverImage: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=50"
+        },
+        {
+            id: 3,
+            date: "2025-12-05",
+            category: "События",
+            title: "Онлайн-вебинар по подготовке к экзаменам",
+            image: "assets/vebinar.jpg",
+            hoverImage: "https://images.unsplash.com/photo-1495465798138-718f86d1a4bc?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=50"
+        },
+        {
+            id: 4,
+            date: "2025-12-21",
+            category: "Партнерство",
+            title: "Сотрудничество с ведущими университетами",
+            image: "assets/kbgu.jpg",
+            hoverImage: "assets/kbgu"
+        }
+    ];
+
+    // Инициализация при загрузке страницы
+    document.addEventListener('DOMContentLoaded', function() {
+        // Инициализация мобильного меню
+        initMobileMenu();
+        
+        // Загрузка новостей
+        loadNews();
+        
+        // Инициализация реального счетчика посетителей
+        initRealVisitorCounter();
+        
+        // Инициализация анимации статистики
+        initStatsAnimation();
+        
+        // Инициализация анимации новостей
+        initNewsAnimation();
+    });
+
+    // Функция инициализации мобильного меню
+    function initMobileMenu() {
+        const menuToggle = document.getElementById('menuToggle');
+        const navList = document.getElementById('navList');
+        
+        if (menuToggle) {
+            menuToggle.addEventListener('click', function() {
+                navList.style.display = navList.style.display === 'flex' ? 'none' : 'flex';
+                menuToggle.classList.toggle('active');
+            });
+            
+            // Закрытие меню при клике вне его
+            document.addEventListener('click', function(event) {
+                if (!menuToggle.contains(event.target) && !navList.contains(event.target)) {
+                    navList.style.display = 'none';
+                    menuToggle.classList.remove('active');
+                }
+            });
+        }
+    }
+
+    // Функция загрузки новостей
+    function loadNews() {
+        const newsGrid = document.getElementById('newsGrid');
+        
+        if (!newsGrid) return;
+        
+        // Ограничиваем 4 новостями как требуется в задании
+        const latestNews = newsData.slice(0, 4);
+        
+        latestNews.forEach(news => {
+            const newsCard = document.createElement('div');
+            newsCard.className = 'news-card';
+            newsCard.innerHTML = `
+                <div class="news-image-container">
+                    <img src="${news.image}" 
+                         alt="${news.title}" 
+                         class="news-image"
+                         data-hover="${news.hoverImage}">
+                </div>
+                <div class="news-content">
+                    <div class="news-meta">
+                        <span>${formatDate(news.date)}</span>
+                        <span class="news-category">${news.category}</span>
+                    </div>
+                    <h3 class="news-title">${news.title}</h3>
+                </div>
+            `;
+            newsGrid.appendChild(newsCard);
+        });
+    }
+
+    // Функция форматирования даты
+    function formatDate(dateString) {
+        const date = new Date(dateString);
+        return date.toLocaleDateString('ru-RU', {
+            day: 'numeric',
+            month: 'long',
+            year: 'numeric'
+        });
+    }
+
+    // РЕАЛЬНЫЙ СЧЕТЧИК ПОСЕТИТЕЛЕЙ
+    function initRealVisitorCounter() {
+        const counterElement = document.getElementById('visitorCounter');
+        if (!counterElement) return;
+        
+        // Ключи для хранения данных
+        const VISITOR_COUNT_KEY = 'eduplatform_visitor_count';
+        const LAST_VISIT_KEY = 'eduplatform_last_visit';
+        const UNIQUE_VISITORS_KEY = 'eduplatform_unique_visitors';
+        const SESSION_ID_KEY = 'eduplatform_session_id';
+        
+        // Генерируем уникальный ID для текущей сессии
+        function generateSessionId() {
+            return 'session_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9);
+        }
+        
+        // Получаем текущую сессию или создаем новую
+        function getOrCreateSessionId() {
+            let sessionId = localStorage.getItem(SESSION_ID_KEY);
+            const now = Date.now();
+            const sessionTimeout = 30 * 60 * 1000; // 30 минут
+            
+            if (!sessionId) {
+                // Новая сессия
+                sessionId = generateSessionId();
+                localStorage.setItem(SESSION_ID_KEY, sessionId);
+                localStorage.setItem(SESSION_ID_KEY + '_time', now.toString());
+                return { id: sessionId, isNew: true };
+            }
+            
+            // Проверяем, не истекла ли сессия
+            const sessionTime = parseInt(localStorage.getItem(SESSION_ID_KEY + '_time') || '0');
+            if (now - sessionTime > sessionTimeout) {
+                // Сессия истекла, создаем новую
+                sessionId = generateSessionId();
+                localStorage.setItem(SESSION_ID_KEY, sessionId);
+                localStorage.setItem(SESSION_ID_KEY + '_time', now.toString());
+                return { id: sessionId, isNew: true };
+            }
+            
+            // Обновляем время сессии
+            localStorage.setItem(SESSION_ID_KEY + '_time', now.toString());
+            return { id: sessionId, isNew: false };
+        }
+        
+        // Получаем или инициализируем счетчики
+        function getCounters() {
+            let totalVisits = parseInt(localStorage.getItem(VISITOR_COUNT_KEY)) || 0;
+            let lastVisit = localStorage.getItem(LAST_VISIT_KEY);
+            let uniqueVisitors = JSON.parse(localStorage.getItem(UNIQUE_VISITORS_KEY) || '[]');
+            
+            return { totalVisits, lastVisit, uniqueVisitors };
+        }
+        
+        // Сохраняем счетчики
+        function saveCounters(totalVisits, uniqueVisitors) {
+            localStorage.setItem(VISITOR_COUNT_KEY, totalVisits.toString());
+            localStorage.setItem(LAST_VISIT_KEY, new Date().toISOString());
+            localStorage.setItem(UNIQUE_VISITORS_KEY, JSON.stringify(uniqueVisitors));
+        }
+        
+        // Обновляем счетчик
+        function updateCounter() {
+            const session = getOrCreateSessionId();
+            const counters = getCounters();
+            
+            let { totalVisits, uniqueVisitors } = counters;
+            
+            // Увеличиваем общее количество посещений
+            totalVisits++;
+            
+            // Добавляем уникального посетителя, если это новая сессия
+            if (session.isNew) {
+                // Уникальные посетители (храним только последние 1000 для экономии места)
+                uniqueVisitors.unshift({
+                    id: session.id,
+                    timestamp: Date.now(),
+                    date: new Date().toISOString()
+                });
+                
+                // Ограничиваем массив до 1000 записей
+                if (uniqueVisitors.length > 1000) {
+                    uniqueVisitors = uniqueVisitors.slice(0, 1000);
+                }
+            }
+            
+            // Сохраняем обновленные данные
+            saveCounters(totalVisits, uniqueVisitors);
+            
+            return {
+                total: totalVisits,
+                unique: uniqueVisitors.length,
+                isNewSession: session.isNew
+            };
+        }
+        
+        // Анимация обновления счетчика
+        function animateCounter(value) {
+            counterElement.style.transform = 'scale(1.2)';
+            counterElement.style.color = '#FFD700';
+            
+            // Плавное увеличение числа
+            let current = parseInt(counterElement.textContent.replace(/,/g, '')) || 0;
+            const target = value;
+            const duration = 500; // 0.5 секунды
+            const startTime = Date.now();
+            
+            function updateNumber() {
+                const now = Date.now();
+                const elapsed = now - startTime;
+                const progress = Math.min(elapsed / duration, 1);
+                
+                // Используем ease-out функцию для плавности
+                const easeProgress = 1 - Math.pow(1 - progress, 3);
+                const currentValue = Math.floor(current + (target - current) * easeProgress);
+                
+                counterElement.textContent = currentValue.toLocaleString();
+                
+                if (progress < 1) {
+                    requestAnimationFrame(updateNumber);
+                } else {
+                    counterElement.textContent = target.toLocaleString();
+                    counterElement.style.transform = 'scale(1)';
+                    counterElement.style.color = 'white';
+                }
+            }
+            
+            requestAnimationFrame(updateNumber);
+        }
+        
+        // Обновление данных в реальном времени (имитация активности на сайте)
+        function updateRealTimeData() {
+            const counters = getCounters();
+            let { totalVisits } = counters;
+            
+
+            
+            if (randomIncrement > 0) {
+                localStorage.setItem(VISITOR_COUNT_KEY, totalVisits.toString());
+                animateCounter(totalVisits);
+            }
+            
+            // Обновляем статистику каждые 5 секунд как требуется
+            setTimeout(updateRealTimeData, 5000);
+        }
+        
+        // Отображение статистики
+        function displayStats() {
+            const counters = getCounters();
+            const now = new Date();
+            const lastVisit = counters.lastVisit ? new Date(counters.lastVisit) : null;
+            
+            // Отображаем общее количество посещений
+            animateCounter(counters.totalVisits);
+            
+            // Выводим дополнительную информацию в консоль для отладки
+            console.log('Статистика посещений:');
+            console.log('- Всего посещений:', counters.totalVisits);
+            console.log('- Уникальных посетителей:', counters.uniqueVisitors.length);
+            if (lastVisit) {
+                const diffMs = now - lastVisit;
+                const diffMins = Math.floor(diffMs / 60000);
+                console.log('- Последнее посещение:', diffMins + ' минут назад');
+            }
+        }
+        
+        // Инициализация
+        function init() {
+            // Обновляем счетчик при загрузке страницы
+            const result = updateCounter();
+            
+            // Показываем начальную статистику
+            displayStats();
+            
+            // Запускаем обновление в реальном времени
+            updateRealTimeData();
+            
+            // Обновляем счетчик при возвращении на вкладку
+            document.addEventListener('visibilitychange', function() {
+                if (!document.hidden) {
+                    const result = updateCounter();
+                    displayStats();
+                }
+            });
+        }
+        
+        // Запускаем инициализацию
+        init();
+    }
+
+   // ИСПРАВЛЕННАЯ ФУНКЦИЯ АНИМАЦИИ
+function initNewsAnimation() {
+    console.log('🔄 Настройка анимации новостей...');
+    
+    // Ждем загрузки всех изображений
+    const images = document.querySelectorAll('.news-image');
+    let loadedCount = 0;
+    
+    images.forEach(img => {
+        if (img.complete) {
+            loadedCount++;
+        } else {
+            img.addEventListener('load', () => {
+                loadedCount++;
+                if (loadedCount === images.length) {
+                    setupAnimation();
+                }
+            });
+        }
+    });
+    
+    if (loadedCount === images.length) {
+        setupAnimation();
+    }
+    
+    function setupAnimation() {
+        console.log('✅ Все изображения загружены, настройка анимации...');
+        
+        const newsCards = document.querySelectorAll('.news-card');
+        
+        // Принудительно добавляем CSS для анимации
+        const style = document.createElement('style');
+        style.id = 'news-animation-style';
+        style.textContent = `
+            .news-card {
+                overflow: hidden;
+                border-radius: 8px;
+            }
+            .news-image-container {
+                overflow: hidden;
+                border-radius: 8px;
+            }
+            .news-image {
+                width: 100%;
+                height: 200px;
+                object-fit: cover;
+                transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1) !important;
+                transform-origin: center center !important;
+            }
+            .news-card:hover .news-image {
+                transform: scale(1.15) !important;
+            }
+        `;
+        
+        // Удаляем старый стиль если есть
+        const oldStyle = document.getElementById('news-animation-style');
+        if (oldStyle) oldStyle.remove();
+        
+        document.head.appendChild(style);
+        
+        // Добавляем обработчики событий
+        newsCards.forEach(card => {
+            const img = card.querySelector('.news-image');
+            const hoverSrc = img.dataset.hover;
+            const originalSrc = img.src;
+            
+            card.addEventListener('mouseenter', function() {
+                if (hoverSrc && hoverSrc !== originalSrc) {
+                    this.querySelector('.news-image').src = hoverSrc;
+                }
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                if (hoverSrc && hoverSrc !== originalSrc) {
+                    this.querySelector('.news-image').src = originalSrc;
+                }
+            });
+        });
+        
+        console.log('🎉 Анимация настроена для', newsCards.length, 'новостей');
+    }
+}
+
+    // Анимация статистики
+    function initStatsAnimation() {
+        const statValues = document.querySelectorAll('.stat-value');
+        
+        // Проверяем, виден ли блок статистики
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    statValues.forEach(stat => {
+                        const target = parseInt(stat.dataset.count);
+                        animateValue(stat, 0, target, 2000);
+                    });
+                    observer.disconnect();
+                }
+            });
+        }, { threshold: 0.5 });
+        
+        observer.observe(document.querySelector('.stats-section'));
+    }
+
+    // Функция анимации чисел
+    function animateValue(element, start, end, duration) {
+        let startTimestamp = null;
+        const step = (timestamp) => {
+            if (!startTimestamp) startTimestamp = timestamp;
+            const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+            const value = Math.floor(progress * (end - start) + start);
+            element.textContent = value;
+            
+            if (progress < 1) {
+                window.requestAnimationFrame(step);
+            }
+        };
+        window.requestAnimationFrame(step);
+    }
+
+    // Добавляем стили для кнопок
+    const buttonStyles = document.createElement('style');
+    buttonStyles.textContent = `
+        .btn-small {
+            padding: 8px 16px;
+            font-size: 0.9rem;
+        }
+        
+        .btn-large {
+            padding: 15px 30px;
+            font-size: 1.1rem;
+        }
+        
+        .nav-list .btn-small {
+            margin-left: 10px;
+        }
+        
+        @media (max-width: 767px) {
+            .nav-list .btn-small {
+                margin: 10px 0 0 0;
+                width: calc(100% - 40px);
+            }
+        }
+        
+        /* Стили для отладки счетчика */
+        .counter-debug {
+            position: fixed;
+            bottom: 10px;
+            right: 10px;
+            background: rgba(0,0,0,0.8);
+            color: white;
+            padding: 10px;
+            border-radius: 5px;
+            font-size: 12px;
+            z-index: 1000;
+            display: none;
+        }
+        
+        .counter-debug.show {
+            display: block;
+        }
+    `;
+    document.head.appendChild(buttonStyles);
+    
+    // Добавляем панель отладки (можно удалить в продакшене)
+    const debugPanel = document.createElement('div');
+    debugPanel.className = 'counter-debug';
+    debugPanel.innerHTML = `
+        <div>Счетчик посещений</div>
+        <div id="debugTotal">Всего: 0</div>
+        <div id="debugUnique">Уникальных: 0</div>
+        <button onclick="localStorage.clear(); location.reload();">Сбросить</button>
+    `;
+    document.body.appendChild(debugPanel);
+    
+    // Показываем панель отладки при двойном клике на счетчик
+    document.getElementById('visitorCounter')?.addEventListener('dblclick', function() {
+        debugPanel.classList.toggle('show');
+    });
+    // Автоматическое исправление ссылки "Контакты" на всех страницах
+(function fixContactLinks() {
+    const contactLinks = document.querySelectorAll('a[href="#contact"]');
+    const currentPage = window.location.pathname;
+    
+    // Если мы НЕ на главной странице
+    if (!currentPage.endsWith('index.html') && !currentPage.endsWith('/')) {
+        contactLinks.forEach(link => {
+            // Определяем правильный путь к index.html
+            let pathToIndex = 'index.html#contact';
+            
+            // Если мы в папке admin/
+            if (currentPage.includes('/admin/')) {
+                pathToIndex = '../index.html#contact';
+            }
+            
+            link.href = pathToIndex;
+        });
+    }
+})();
+// Инициализация Яндекс.Карты
+function initYandexMap() {
+    // Проверяем, есть ли элемент для карты
+    const mapContainer = document.getElementById('yandex-map');
+    if (!mapContainer) return;
+    
+    // Ждем загрузки API Яндекс.Карт
+    if (typeof ymaps === 'undefined') {
+        // Загружаем API
+        const script = document.createElement('script');
+        script.src = 'https://api-maps.yandex.ru/2.1/?apikey=ваш_ключ&lang=ru_RU';
+        script.onload = () => ymaps.ready(initMap);
+        document.head.appendChild(script);
+    } else {
+        ymaps.ready(initMap);
+    }
+    
+    function initMap() {
+        // Координаты центра карты (Москва)
+        const center = [55.751244, 37.618423];
+        
+        // Создаем карту
+        const map = new ymaps.Map('yandex-map', {
+            center: center,
+            zoom: 15,
+            controls: ['zoomControl', 'fullscreenControl']
+        });
+        
+        // Добавляем метку
+        const placemark = new ymaps.Placemark(center, {
+            hintContent: 'EduPlatform',
+            balloonContent: '<strong>Образовательная платформа</strong><br>ул. Образовательная, 1<br>Москва'
+        }, {
+            iconLayout: 'default#image',
+            iconImageHref: 'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDgiIGhlaWdodD0iNDgiIHZpZXdCb3g9IjAgMCA0OCA0OCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48Y2lyY2xlIGN4PSIyNCIgY3k9IjI0IiByPSIxMCIgZmlsbD0iIzRBNkZBNSIvPjxjaXJjbGUgY3g9IjI0IiBjeT0iMjQiIHI9IjYiIGZpbGw9IndoaXRlIi8+PC9zdmc+',
+            iconImageSize: [48, 48],
+            iconImageOffset: [-24, -48]
+        });
+        
+        map.geoObjects.add(placemark);
+        
+        // Оптимизация для мобильных
+        if (window.innerWidth < 768) {
+            map.behaviors.disable('scrollZoom');
+        }
+        
+        console.log('✅ Яндекс.Карта загружена');
+    }
+}
+
+// Инициализируем при загрузке страницы
+document.addEventListener('DOMContentLoaded', initYandexMap);
+</script>
+
+</body>
+
+
+</html>
